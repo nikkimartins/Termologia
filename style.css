@@ -1,0 +1,335 @@
+
+/* ==========================================
+   TERM OLOGIA - CSS ACESSÍVEL
+   Acessibilidade para diferentes deficiências
+========================================== */
+
+/* Variáveis de cores */
+:root {
+    --cor-fundo: #f0f7ff;
+    --cor-cartao: #ffffff;
+    --cor-principal: #003b5c;
+    --cor-secundaria: #005a80;
+    --cor-destaque: #ffcc66;
+    --cor-texto: #172b3a;
+    --cor-borda: #526b7a;
+    --cor-foco: #d000a8;
+}
+
+/* Configuração geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.8;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+header {
+    background: var(--cor-principal);
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 1.1rem;
+}
+
+/* Navegação */
+nav {
+    background: #ffffff;
+    padding: 18px;
+    border-bottom: 3px solid var(--cor-borda);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--cor-principal);
+    font-weight: bold;
+    padding: 12px 18px;
+    text-decoration: underline;
+}
+
+/* Conteúdo principal */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* Cartões de conteúdo */
+section,
+article {
+    background: var(--cor-cartao);
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* Títulos */
+h2 {
+    color: var(--cor-principal);
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--cor-secundaria);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+/* Textos */
+p {
+    margin-bottom: 15px;
+}
+
+/* Fórmulas de Termologia */
+.formula {
+    background: #e0f2ff;
+    border: 3px solid var(--cor-principal);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #002b45;
+    margin: 20px 0;
+}
+
+/* Botões acessíveis */
+button,
+.btn {
+    background: var(--cor-principal);
+    color: #ffffff;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 50px;
+    min-width: 50px;
+}
+
+button:hover,
+.btn:hover {
+    background: #005a80;
+}
+
+/* Foco para navegação pelo teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 4px solid var(--cor-foco);
+    outline-offset: 5px;
+}
+
+/* Campos de formulário */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #172b3a;
+}
+
+/* Imagens acessíveis */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th,
+td {
+    border: 2px solid var(--cor-borda);
+    padding: 14px;
+    text-align: left;
+}
+
+th {
+    background: var(--cor-principal);
+    color: #ffffff;
+}
+
+/* Listas */
+ul,
+ol {
+    padding-left: 30px;
+    margin-bottom: 15px;
+}
+
+/* Recursos de leitura */
+.leitura {
+    font-size: 1.2rem;
+    line-height: 2;
+    max-width: 75ch;
+}
+
+/* Legendas e transcrições */
+.legenda {
+    background: #fff3d6;
+    color: #382600;
+    border-left: 6px solid #8a5100;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+/* Elementos para leitores de tela */
+.somente-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Opção para reduzir animações */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: more) {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    section,
+    article {
+        border: 3px solid #000000;
+    }
+
+    a,
+    h2,
+    h3 {
+        color: #000000;
+        text-decoration: underline;
+    }
+}
+
+/* Adaptação para celulares */
+@media (max-width: 600px) {
+    html {
+        font-size: 17px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    section,
+    article {
+        padding: 18px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav a {
+        display: block;
+        text-align: center;
+    }
+
+    .formula {
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Impressão */
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    header,
+    nav {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    button {
+        display: none;
+    }
+
+    section,
+    article {
+        border: 1px solid #000000;
+        break-inside: avoid;
+    }
+}
