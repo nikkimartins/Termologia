@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Termologia - Física Acessível</title>
+
+    <style>
+        :root {
+            --fundo: #f2f7fc;
+            --cartao: #ffffff;
+            --texto: #172b4d;
+            --destaque: #075985;
+            --botao: #075985;
+            --borda: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Verdana, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        body.alto-contraste {
+            --fundo: #000000;
+            --cartao: #111111;
+            --texto: #ffffff;
+            --destaque: #ffff00;
+            --botao: #ffff00;
+            --borda: #ffffff;
+        }
+
+        body.sem-animacao *,
+        body.sem-animacao *::before,
+        body.sem-animacao *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
+        }
+
+        a:focus,
+        button:focus,
+        input:focus {
+            outline: 4px solid #eab308;
+            outline-offset: 4px;
+        }
+
+        .pular {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: #ffffff;
+            color: #000000;
+            padding: 12px;
+            z-index: 100;
+        }
+
+        .pular:focus {
+            left: 10px;
+        }
+
+        header {
+            background: #075985;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+        }
+
+        .acessibilidade {
+            background: var(--cartao);
+            color: var(--texto);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--borda);
+        }
+
+        button {
+            background: var(--botao);
+            color: white;
+            border: 2px solid var(--borda);
+            padding: 13px 18px;
+            margin: 6px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        body.alto-contraste button {
+            color: black;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            background: var(--cartao);
+            color: var(--texto);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border: 2px solid var(--borda);
+        }
+
+        h2 {
+            color: var(--destaque);
+            border-bottom: 2px solid var(--borda);
+            padding-bottom: 10px;
+        }
+
+        .exemplo {
+            background: var(--fundo);
+            border-left: 6px solid var(--destaque);
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .formula {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .imagem-textual {
+            text-align: center;
+            font-size: 50px;
+            padding: 10px;
+        }
+
+        .quiz button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--botao);
+        }
+
+        #resultado {
+            font-weight: bold;
+            padding: 15px;
+        }
+
+        footer {
+            background: #075985;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            main {
+                padding: 10px;
+            }
+
+            section {
+                padding: 17px;
+            }
+
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="#conteudo" class="pular">
+    Pular para o conteúdo principal
+</a>
+
+<header>
+    <h1>🌡️ Termologia</h1>
+    <p>Aprendendo Física de maneira acessível para todos!</p>
+</header>
+
+<nav class="acessibilidade" aria-label="Ferramentas de acessibilidade">
+
+    <h2>Ferramentas de acessibilidade</h2>
+
+    <button onclick="alterarFonte(2)"
+        aria-label="Aumentar tamanho da fonte">
+        Aumentar fonte A+
+    </button>
+
+    <button onclick="alterarFonte(-2)"
+        aria-label="Diminuir tamanho da fonte">
+        Diminuir fonte A-
+    </button>
+
+    <button onclick="contraste()">
+        Alto contraste
+    </button>
+
+    <button onclick="animacao()">
+        Ativar ou desativar animações
+    </button>
+
+    <button onclick="lerPagina()">
+        🔊 Ler conteúdo
+    </button>
+
+    <button onclick="pararLeitura()">
+        Parar leitura
+    </button>
+
+</nav>
+
+<main id="conteudo" tabindex="-1">
+
+    <section>
+        <h2>O que é Termologia?</h2>
+
+        <div class="imagem-textual" aria-hidden="true">
+            ☀️ 🌡️ ❄️
+        </div>
+
+        <p>
+            A Termologia é uma área da Física que estuda
+            o calor, a temperatura e os fenômenos térmicos.
+        </p>
+
+        <p>
+            Ela explica situações do cotidiano, como o
+            aquecimento da água, o funcionamento da geladeira
+            e a sensação de frio ou calor.
+        </p>
+    </section>
+
+    <section>
+        <h2>1. Temperatura</h2>
+
+        <p>
+            Temperatura é a grandeza física que indica o
+            estado térmico de um corpo, relacionada à
+            agitação das partículas.
+        </p>
+
+        <div class="exemplo">
+            <strong>Exemplo:</strong>
+            Quando uma pessoa está com febre, sua temperatura
+            corporal está acima do valor habitual.
+        </div>
+
+        <p><strong>Principais escalas termométricas:</strong></p>
+
+        <ul>
+            <li>Celsius (°C)</li>
+            <li>Fahrenheit (°F)</li>
+            <li>Kelvin (K)</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. Calor</h2>
+
+        <p>
+            Calor é a energia térmica transferida de um corpo
+            para outro devido à diferença de temperatura.
+        </p>
+
+        <div class="exemplo">
+            <strong>Exemplo:</strong>
+            Quando colocamos uma colher fria em uma bebida
+            quente, ocorre transferência de energia térmica
+            da bebida para a colher.
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Equilíbrio térmico</h2>
+
+        <p>
+            O equilíbrio térmico acontece quando dois corpos
+            atingem a mesma temperatura e deixam de apresentar
+            transferência líquida de calor entre si.
+        </p>
+
+        <div class="exemplo">
+            <strong>Exemplo:</strong>
+            Um copo de água deixado em um ambiente por bastante
+            tempo tende a atingir a temperatura desse ambiente.
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Formas de propagação do calor</h2>
+
+        <h3>Condução</h3>
+        <p>
+            Acontece principalmente por contato direto entre
+            partículas, sem transporte macroscópico de matéria.
+        </p>
+        <p aria-label="Exemplo ilustrativo: colher aquecendo">
+            🥄 Uma colher de metal aquecendo em uma panela.
+        </p>
+
+        <h3>Convecção</h3>
+        <p>
+            Acontece pelo movimento de líquidos ou gases,
+            transportando energia térmica.
+        </p>
+        <p>💨 O movimento do ar quente em um ambiente.</p>
+
+        <h3>Irradiação</h3>
+        <p>
+            Acontece por ondas eletromagnéticas e não precisa
+            de um meio material para ocorrer.
+        </p>
+        <p>☀️ O calor do Sol chegando até a Terra.</p>
+    </section>
+
+    <section>
+        <h2>5. Fórmula do calor sensível</h2>
+
+        <p>
+            O calor sensível provoca alteração na temperatura
+            de um corpo sem mudança de estado físico.
+        </p>
+
+        <div class="formula">
+            Q = m · c · ΔT
+        </div>
+
+        <ul>
+            <li>Q = quantidade de calor</li>
+            <li>m = massa</li>
+            <li>c = calor específico</li>
+            <li>ΔT = variação de temperatura</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Mudanças de estado físico</h2>
+
+        <ul>
+            <li>Fusão: sólido para líquido.</li>
+            <li>Solidificação: líquido para sólido.</li>
+            <li>Vaporização: líquido para gasoso.</li>
+            <li>Condensação: gasoso para líquido.</li>
+            <li>Sublimação: sólido para gasoso ou vice-versa.</li>
+        </ul>
+
+        <div class="imagem-textual" aria-hidden="true">
+            🧊 💧 ☁️
+        </div>
+
+        <p>
+            Exemplo: o gelo derrete e se transforma em água
+            líquida quando recebe energia térmica.
+        </p>
+    </section>
+
+    <section class="quiz">
+        <h2>7. Quiz de aprendizagem</h2>
+
+        <p id="pergunta">
+            1. O que a Termologia estuda?
+        </p>
+
+        <button onclick="responder(false)">
+            A) Som e luz
+        </button>
+
+        <button onclick="responder(true)">
+            B) Calor e temperatura
+        </button>
+
+        <button onclick="responder(false)">
+            C) Força e movimento
+        </button>
+
+        <p id="resultado" role="status" aria-live="polite">
+            Escolha uma alternativa.
+        </p>
+
+    </section>
+
+    <section>
+        <h2>8. Acessibilidade e inclusão</h2>
+
+        <p>
+            Este site foi desenvolvido com recursos que
+            ajudam diferentes pessoas a acessar o conteúdo:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Deficiência visual:</strong>
+                estrutura semântica, textos compatíveis com
+                leitores de tela e opção de leitura em voz alta.
+            </li>
+
+            <li>
+                <strong>Deficiência auditiva:</strong>
+                informações apresentadas por escrito,
+                sem depender de sons.
+            </li>
+
+            <li>
+                <strong>Deficiência motora:</strong>
+                botões grandes e navegação pelo teclado.
+            </li>
+
+            <li>
+                <strong>Deficiência intelectual:</strong>
+                linguagem simples, conteúdo dividido em
+                partes e exemplos do cotidiano.
+            </li>
+
+            <li>
+                <strong>Daltonismo:</strong>
+                informações apresentadas também por textos,
+                símbolos e títulos, sem depender apenas das cores.
+            </li>
+
+            <li>
+                <strong>Fotossensibilidade:</strong>
+                opção para reduzir animações e movimentos.
+            </li>
+        </ul>
+
+        <p>
+            Acessibilidade é garantir que todas as pessoas
+            tenham oportunidades de aprender!
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>🌡️ Termologia - Física para Todos</p>
+    <p>Educação, acessibilidade e inclusão.</p>
+</footer>
+
+<script>
+
+    let tamanhoFonte = 18;
+
+    function alterarFonte(valor) {
+        tamanhoFonte += valor;
+
+        if (tamanhoFonte < 14) tamanhoFonte = 14;
+        if (tamanhoFonte > 30) tamanhoFonte = 30;
+
+        document.body.style.fontSize =
+            tamanhoFonte + "px";
+    }
+
+    function contraste() {
+        document.body.classList.toggle("alto-contraste");
+    }
+
+    function animacao() {
+        document.body.classList.toggle("sem-animacao");
+    }
+
+    function lerPagina() {
+        if (!("speechSynthesis" in window)) {
+            alert("Seu navegador não oferece leitura de voz.");
+            return;
+        }
+
+        speechSynthesis.cancel();
+
+        let texto = document.querySelector("main").innerText;
+
+        let leitura = new SpeechSynthesisUtterance(texto);
+
+        leitura.lang = "pt-BR";
+        leitura.rate = 0.9;
+
+        speechSynthesis.speak(leitura);
+    }
+
+    function pararLeitura() {
+        if ("speechSynthesis" in window) {
+            speechSynthesis.cancel();
+        }
+    }
+
+    function responder(correta) {
+        let resultado = document.getElementById("resultado");
+
+        if (correta) {
+            resultado.textContent =
+                "Parabéns! Resposta correta. A Termologia estuda os fenômenos térmicos.";
+        } else {
+            resultado.textContent =
+                "Tente novamente! Pense no calor e na temperatura.";
+        }
+    }
+
+</script>
+
+</body>
+</html>
